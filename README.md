@@ -15,7 +15,7 @@ npm install
 npm start
 ```
 
-Then open <http://localhost:4200>.
+Then open <https://sehr-pearl.vercel.app>.
 
 To check the production build:
 
