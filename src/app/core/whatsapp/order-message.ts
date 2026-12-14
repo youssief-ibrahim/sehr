@@ -29,7 +29,6 @@ export interface IOrderSummaryForWhatsApp {
 export function buildOrderMessage(order: IOrderSummaryForWhatsApp): string {
   const lines: string[] = [];
 
-  lines.push('طلب جديد من SEHR');
   lines.push('New order from SEHR');
   lines.push(`Reference: ${order.reference}`);
   lines.push('');
@@ -41,32 +40,32 @@ export function buildOrderMessage(order: IOrderSummaryForWhatsApp): string {
   }
 
   lines.push('');
-  lines.push(`Subtotal / المجموع الفرعي: ${formatEgp(order.subtotal)}`);
+  lines.push(`Subtotal  ${formatEgp(order.subtotal)}`);
 
   if (order.discount > 0) {
     lines.push(
-      `Discount / الخصم (${order.promo ?? 'code'}): -${formatEgp(order.discount)}`,
+      `Discount /(${order.promo ?? 'code'}): -${formatEgp(order.discount)}`,
     );
   }
 
   lines.push(
     order.deliveryFee > 0
-      ? `Delivery / التوصيل: ${formatEgp(order.deliveryFee)}`
-      : 'Delivery / التوصيل: Complimentary',
+      ? `Delivery /: ${formatEgp(order.deliveryFee)}`
+      : 'Delivery /: Complimentary',
   );
-  lines.push(`Total / الإجمالي: ${formatEgp(order.total)}`);
+  lines.push(`Total /: ${formatEgp(order.total)}`);
 
   if (order.name || order.phone || order.address) {
     lines.push('');
     if (order.name) {
-      lines.push(`Name / الاسم: ${order.name}`);
+      lines.push(`Name /: ${order.name}`);
     }
     if (order.phone) {
-      lines.push(`Phone / الهاتف: ${order.phone}`);
+      lines.push(`Phone /: ${order.phone}`);
     }
     const address = [order.address, order.city].filter(Boolean).join(', ');
     if (address) {
-      lines.push(`Address / العنوان: ${address}`);
+      lines.push(`Address /: ${address}`);
     }
   }
 
@@ -74,7 +73,7 @@ export function buildOrderMessage(order: IOrderSummaryForWhatsApp): string {
     lines.push(`Note / ملاحظة: ${order.note.trim()}`);
   }
   if (order.giftWrap) {
-    lines.push('Gift wrap / تغليف هدية: Yes');
+    lines.push('Gift wrap / هدية: Yes');
   }
 
   lines.push('');
