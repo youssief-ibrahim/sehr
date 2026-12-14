@@ -1,0 +1,53 @@
+<a class="group relative block" [routerLink]="['/product', product().id]">
+  <div
+    class="relative flex items-center justify-center overflow-hidden"
+    [class]="tall() ? 'aspect-[1/1.2]' : 'aspect-[1/1.16]'"
+    [style.background]="product().bg"
+  >
+    <div
+      class="absolute inset-0 z-0 bg-[radial-gradient(58%_46%_at_50%_40%,rgba(255,255,255,.75),rgba(255,255,255,0)_72%)]"
+    ></div>
+
+    @if (!inStock()) {
+      <div class="badge badge-wine">Sold out</div>
+    } @else if (product().badge; as badge) {
+      <div class="badge" [class.badge-wine]="badge === 'Bestseller'">{{ badge }}</div>
+    }
+
+    <div
+      class="relative z-[1] w-[65%] transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:-translate-y-2"
+    >
+      <app-bottle
+        [glass]="product().glass"
+        [cap]="look(product()).cap"
+        [label]="look(product()).label"
+        [liquid]="look(product()).liquid"
+        [no]="product().no"
+      />
+    </div>
+
+    @if (showQuickAdd() && inStock()) {
+      <button
+        type="button"
+        class="absolute inset-x-3.5 bottom-3.5 z-[2] flex h-10 translate-y-1.5 items-center justify-center bg-ink/90 text-mini font-medium uppercase tracking-[.2em] text-cream opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 disabled:cursor-not-allowed disabled:bg-ink/70"
+        [disabled]="quickAddFree() <= 0"
+        (click)="onQuickAdd($event)"
+      >
+        {{ quickAddLabel() }}
+      </button>
+    }
+  </div>
+
+  <div class="flex flex-col gap-1 pt-4 sm:flex-row sm:items-start sm:justify-between sm:gap-3.5">
+    <div>
+      <div class="font-display text-name leading-[1.1]">{{ product().name }}</div>
+      <div class="mt-[5px] text-note tracking-[.02em] text-muted">
+        {{ product().notes }}
+        @if (!inStock()) {
+          <span class="text-wine"> · Out of stock</span>
+        }
+      </div>
+    </div>
+    <div class="whitespace-nowrap text-[13px] font-medium tnum sm:pt-[3px]">{{ price() }}</div>
+  </div>
+</a>

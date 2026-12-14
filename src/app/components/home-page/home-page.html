@@ -1,0 +1,263 @@
+<section class="grid bg-wine-deep lg:min-h-[700px] lg:grid-cols-2">
+  <div class="relative flex flex-col justify-center px-6 py-16 text-cream md:px-10 lg:px-gutter lg:pb-[84px] lg:pt-24">
+    <div
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_8%_12%,rgba(255,255,255,.07),transparent_60%)]"
+    ></div>
+    <div class="relative mx-auto w-full max-w-[600px] lg:ml-auto">
+      <div class="eyebrow eyebrow-dark">Extrait de parfum — No. 07</div>
+      <h1 class="mt-[26px] font-display text-display font-light text-cream">
+        The weight of smoke,<br />held in
+        <em class="font-light italic leading-none text-brass-light">glass.</em>
+      </h1>
+      <p class="mt-[26px] max-w-[420px] text-body leading-[1.75] text-cream-66">
+        Oud Cendré is built on Laotian oud, rose absolute and cypriol — composed in Cairo, then left
+        to rest six months before a single bottle is filled.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-6 sm:gap-[30px]">
+        <a routerLink="/collection" class="btn btn-cream">Discover the collection</a>
+        <a
+          [routerLink]="['/product', 'oud']"
+          class="linkline linkline-dark group"
+        >
+          Read the composition
+          <app-icon name="arrow" class="transition-transform duration-200 group-hover:translate-x-1" />
+        </a>
+      </div>
+      <div class="mt-14 flex border-t border-line-dark pt-5 lg:mt-16">
+        @for (fact of facts; track fact; let first = $first) {
+          <div
+            class="flex-1 text-mini font-medium uppercase tracking-[.18em] text-cream-50"
+            [class]="first ? '' : 'border-l border-line-dark pl-[22px]'"
+          >
+            {{ fact }}
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="relative flex items-center justify-center overflow-hidden bg-paper-2 py-14 lg:py-0">
+    <div
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_42%,#F7F2E8_0%,rgba(237,229,216,0)_70%)]"
+    ></div>
+    <div
+      class="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brass/28 lg:top-[88px] lg:h-[520px] lg:w-[520px] lg:translate-y-0"
+    ></div>
+
+    <div class="relative flex items-end pt-6">
+      <div class="-mr-4 w-[26%] opacity-95 drop-shadow-[0_24px_28px_rgba(53,22,31,.12)] sm:-mr-[34px] sm:w-[194px]">
+        <app-bottle glass="clear" shape="tall" no="02" [liquid]="true" />
+      </div>
+      <div class="relative z-[2] w-[34%] drop-shadow-[0_46px_54px_rgba(53,22,31,.26)] sm:w-[307px]">
+        <app-bottle glass="smoke" no="07" />
+      </div>
+      <div class="-ml-4 w-[28%] opacity-[0.97] drop-shadow-[0_30px_34px_rgba(53,22,31,.16)] sm:-ml-[38px] sm:w-[224px]">
+        <app-bottle glass="amber" shape="cube" no="09" />
+      </div>
+    </div>
+
+    <div
+      class="absolute right-[30px] top-1/2 hidden -translate-y-1/2 rotate-180 text-mini font-medium uppercase tracking-[.3em] text-muted-2 [writing-mode:vertical-rl] lg:block"
+    >
+      Photographed in the atelier — Cairo
+    </div>
+    <div
+      class="absolute bottom-6 left-4 text-[8.5px] uppercase tracking-[.2em] text-muted-2 sm:text-mini sm:tracking-[.24em] lg:bottom-10 lg:left-11"
+    >
+      Oud Cendré · Ambre Fume · Neroli Gris
+    </div>
+  </div>
+</section>
+
+<section class="py-16 md:py-[72px] lg:py-[104px]">
+  <div class="wrap">
+    <div class="flex flex-col gap-6 border-b border-line pb-[34px] lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+      <div>
+        <div class="eyebrow">01 — The collection</div>
+        <h2 class="mt-4 text-h2">Four compositions,<br />one register.</h2>
+      </div>
+      <div class="flex flex-col items-start gap-3.5 lg:items-end">
+        <p class="max-w-[280px] text-small text-muted lg:text-right">
+          Twelve fragrances, each built around a single material and held to the same restraint.
+        </p>
+        <a routerLink="/collection" class="linkline group">
+          All twelve fragrances
+          <app-icon name="arrow" class="transition-transform duration-200 group-hover:translate-x-1" />
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-[26px] lg:mt-[38px] lg:grid-cols-4">
+      @for (product of featured; track product.id) {
+        <app-product-card [product]="product" (quickAdd)="addToBag($event.id)" />
+      }
+    </div>
+  </div>
+</section>
+
+<section class="bg-ink py-16 text-cream md:py-[72px] lg:py-[100px]">
+  <div class="wrap grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-20">
+    <div>
+      <div class="eyebrow eyebrow-dark">02 — The atelier</div>
+      <blockquote class="mt-[26px] font-display text-[clamp(28px,3.2vw,40px)] font-light leading-[1.22] tracking-[-.01em] text-cream">
+        “We compose in batches of four hundred, and we let each accord rest until it stops changing.
+        <em class="italic leading-none text-brass-light">Nothing leaves before it settles.</em>”
+      </blockquote>
+      <div class="mt-[34px] flex items-center gap-4">
+        <div class="h-px w-11 bg-cream/30"></div>
+        <span class="text-mini font-medium uppercase tracking-[.2em] text-cream/60">
+          Ines Haddad — Head Perfumer
+        </span>
+      </div>
+    </div>
+
+    <div>
+      <p class="text-[14px] leading-[1.8] text-cream-62">
+        Sehr began in a two-room studio in Zamalek, with a single brief: make perfume that smells like
+        a room rather than a person. A decade later the method has not changed — raw materials bought
+        in small lots, macerated in the dark, bottled by hand.
+      </p>
+      <p class="mt-4 text-[14px] leading-[1.8] text-cream-62">
+        Every flacon is refillable. Bring it back to the atelier or order a refill and keep the bottle
+        for as long as you keep the scent.
+      </p>
+      <div class="mt-11 grid grid-cols-3 border-t border-line-dark pt-6">
+        @for (stat of stats; track stat.label; let first = $first) {
+          <div [class]="first ? '' : 'border-l border-line-dark pl-6'">
+            <b class="block font-display text-[34px] font-normal leading-none text-cream">{{ stat.value }}</b>
+            <i class="mt-[9px] block text-mini font-medium not-italic uppercase tracking-[.18em] text-cream-45">
+              {{ stat.label }}
+            </i>
+          </div>
+        }
+      </div>
+      <a routerLink="/atelier" class="linkline linkline-dark mt-[34px] group">
+        Inside the atelier
+        <app-icon name="arrow" class="transition-transform duration-200 group-hover:translate-x-1" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 md:py-[72px] lg:py-[104px]">
+  <div class="wrap">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <div class="eyebrow">03 — The ritual</div>
+        <h2 class="mt-4 text-h2">Three rules we keep.</h2>
+      </div>
+      <a routerLink="/atelier" fragment="ritual" class="linkline group self-start">
+        How to wear it
+        <app-icon name="arrow" class="transition-transform duration-200 group-hover:translate-x-1" />
+      </a>
+    </div>
+
+    <div class="mt-11 grid border-t border-line md:grid-cols-3">
+      @for (step of ritual; track step.numeral; let first = $first) {
+        <div
+          class="py-8 md:pr-[34px]"
+          [class]="first ? '' : 'border-t border-line md:border-l md:border-t-0 md:pl-[34px]'"
+        >
+          <div class="font-display text-[32px] leading-none text-brass">{{ step.numeral }}</div>
+          <h4 class="mb-2.5 mt-4 text-h4">{{ step.title }}</h4>
+          <p class="text-copy leading-[1.7] text-muted">{{ step.body }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="border-y border-line bg-paper-2">
+  <div class="wrap grid items-center gap-10 py-14 lg:grid-cols-2 lg:gap-[70px] lg:py-[74px]">
+    <div>
+      <div class="eyebrow">04 — Discovery</div>
+      <h3 class="mt-4 font-display text-[clamp(26px,3vw,42px)] leading-[1.08]">
+        Five compositions,<br />two millilitres each.
+      </h3>
+      <p class="mt-[18px] max-w-[420px] text-body text-muted">
+        The Discovery Set holds the five fragrances we return to most. Wear them for a week, then put
+        the full price of the set against your first bottle.
+      </p>
+      <div class="mt-[26px] flex flex-wrap items-baseline gap-3.5">
+        <b class="font-display text-[30px] font-normal">{{ setPrice }}</b>
+        <s class="text-[13px] text-muted-2">{{ setWas }}</s>
+        <span class="text-small text-muted">credited back on your first order</span>
+      </div>
+      <div class="mt-[30px] flex flex-wrap items-center gap-4">
+        <button type="button" class="btn" (click)="addDiscoverySet()">
+          {{ setAdded() ? 'Added to your bag' : 'Add the discovery set' }}
+        </button>
+        <a [routerLink]="['/product', discoveryId]" class="linkline group">
+          What's inside
+          <app-icon name="arrow" class="transition-transform duration-200 group-hover:translate-x-1" />
+        </a>
+      </div>
+    </div>
+
+    <div class="relative mx-auto flex w-full max-w-[420px] items-end justify-center gap-[18px]">
+      <div class="absolute -inset-x-4 -bottom-[14px] h-px bg-ink/12 sm:-inset-x-10"></div>
+      @for (vial of discovery.vials; track vial.no) {
+        <div
+          class="relative"
+          [style.width.%]="vial.height / 10"
+        >
+          <app-vial [glass]="vial.glass" [no]="vial.no" />
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="border-b border-line py-8">
+  <div class="wrap flex flex-col items-center justify-center gap-4 sm:gap-8 lg:flex-row lg:gap-[54px]">
+    <div class="text-mini font-medium uppercase tracking-[.24em] text-muted-2">As seen in</div>
+    <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-display text-[19px] tracking-[.05em] text-ink/40 sm:text-[23px] lg:gap-x-12">
+      @for (item of press; track item.name) {
+        <span [class.italic]="item.italic">{{ item.name }}</span>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-line py-14 lg:py-[88px]">
+  <div class="wrap flex flex-col justify-between gap-10 lg:flex-row lg:items-center lg:gap-[60px]">
+    <div>
+      <div class="eyebrow">The atelier letter</div>
+      <h3 class="mt-4 font-display text-[clamp(26px,2.8vw,38px)] leading-[1.1]">
+        Notes from the studio,<br />four times a year.
+      </h3>
+      <p class="mt-3 max-w-[380px] text-[13.5px] leading-[1.7] text-muted">
+        New compositions before they are public, and the occasional invitation to smell them in person.
+      </p>
+    </div>
+    <div class="w-full max-w-[420px]">
+      @if (subscribed()) {
+        <p class="border-b border-ink/35 pb-3 text-[14px] tracking-[.02em] text-ink-3">
+          Thank you — the next letter is yours.
+        </p>
+      } @else {
+        <form class="flex w-full items-center gap-3 border-b border-ink/35 pb-3" (submit)="subscribe($event)">
+          <input
+            type="email"
+            required
+            aria-label="Your email address"
+            placeholder="Your email address"
+            class="w-full bg-transparent text-[14px] tracking-[.02em] outline-none placeholder:text-muted-2"
+          />
+          <button type="submit" class="text-[10px] font-medium uppercase tracking-[.2em] text-ink">
+            Subscribe
+          </button>
+        </form>
+      }
+      <p class="mt-3.5 text-[10.5px] tracking-[.06em] text-muted">
+        @if (subscribeError()) {
+          <span class="text-wine">{{ subscribeError() }}</span>
+        } @else {
+          By subscribing you agree to our
+          <a routerLink="/care" fragment="privacy" class="underline underline-offset-2">privacy policy</a>.
+          Unsubscribe at any time.
+        }
+      </p>
+    </div>
+  </div>
+</section>

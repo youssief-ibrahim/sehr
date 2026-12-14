@@ -1,0 +1,211 @@
+<svg
+  viewBox="0 0 300 440"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="Fragrance bottle"
+>
+  <defs>
+    <linearGradient [attr.id]="'gl' + uid" x1="0" y1="0" x2="1" y2=".14">
+      <stop offset="0" [attr.stop-color]="g().hi" />
+      <stop offset=".24" [attr.stop-color]="g().hi" />
+      <stop offset=".54" [attr.stop-color]="g().mid" />
+      <stop offset=".86" [attr.stop-color]="g().lo" />
+      <stop offset="1" [attr.stop-color]="g().edge" />
+    </linearGradient>
+    <linearGradient [attr.id]="'cap' + uid" x1="0" y1="0" x2="1" y2=".28">
+      <stop offset="0" [attr.stop-color]="c().hi" />
+      <stop offset=".44" [attr.stop-color]="c().mid" />
+      <stop offset="1" [attr.stop-color]="c().lo" />
+    </linearGradient>
+    <linearGradient [attr.id]="'hl' + uid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6" />
+      <stop offset=".55" stop-color="#fff" stop-opacity=".12" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient [attr.id]="'sh' + uid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0" />
+      <stop offset="1" stop-color="#000" stop-opacity=".26" />
+    </linearGradient>
+    <linearGradient [attr.id]="'rim' + uid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45" />
+      <stop offset=".05" stop-color="#fff" stop-opacity="0" />
+      <stop offset=".9" stop-color="#fff" stop-opacity="0" />
+      <stop offset="1" stop-color="#fff" stop-opacity=".24" />
+    </linearGradient>
+    <radialGradient [attr.id]="'cast' + uid" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#3A2A1C" stop-opacity=".32" />
+      <stop offset=".6" stop-color="#3A2A1C" stop-opacity=".13" />
+      <stop offset="1" stop-color="#3A2A1C" stop-opacity="0" />
+    </radialGradient>
+    <clipPath [attr.id]="'body' + uid"><path [attr.d]="s().body" /></clipPath>
+  </defs>
+
+  <ellipse
+    [attr.cx]="s().shadow[0]"
+    [attr.cy]="s().shadow[1]"
+    [attr.rx]="s().shadow[2]"
+    [attr.ry]="s().shadow[3]"
+    [attr.fill]="'url(#cast' + uid + ')'"
+  />
+
+  <rect
+    [attr.x]="s().collar[0]"
+    [attr.y]="s().collar[1]"
+    [attr.width]="s().collar[2]"
+    [attr.height]="s().collar[3]"
+    [attr.fill]="'url(#cap' + uid + ')'"
+  />
+  <rect
+    [attr.x]="s().cap[0]"
+    [attr.y]="s().cap[1]"
+    [attr.width]="s().cap[2]"
+    [attr.height]="s().cap[3]"
+    rx="2"
+    [attr.fill]="'url(#cap' + uid + ')'"
+  />
+  <rect
+    [attr.x]="s().cap[0]"
+    [attr.y]="s().cap[1]"
+    [attr.width]="s().cap[2]"
+    [attr.height]="s().cap[3]"
+    rx="2"
+    [attr.fill]="'url(#hl' + uid + ')'"
+    opacity=".4"
+  />
+  <rect
+    [attr.x]="s().cap[0]"
+    [attr.y]="capMidLine()"
+    [attr.width]="s().cap[2]"
+    height=".9"
+    fill="#000"
+    opacity=".15"
+  />
+  <rect
+    [attr.x]="s().cap[0]"
+    [attr.y]="s().cap[1] + s().cap[3] - 2"
+    [attr.width]="s().cap[2]"
+    height="2"
+    fill="#000"
+    opacity=".2"
+  />
+
+  <rect
+    [attr.x]="s().neck[0]"
+    [attr.y]="s().neck[1]"
+    [attr.width]="s().neck[2]"
+    [attr.height]="s().neck[3]"
+    [attr.fill]="'url(#gl' + uid + ')'"
+  />
+  <rect
+    [attr.x]="s().neck[0]"
+    [attr.y]="s().neck[1]"
+    [attr.width]="neckHighlightW()"
+    [attr.height]="s().neck[3]"
+    fill="#fff"
+    opacity=".26"
+  />
+  <rect
+    [attr.x]="s().neck[0] - 4"
+    [attr.y]="s().neck[1] + s().neck[3] - 6"
+    [attr.width]="s().neck[2] + 8"
+    height="4"
+    fill="#000"
+    opacity=".12"
+  />
+
+  <path [attr.d]="s().body" [attr.fill]="'url(#gl' + uid + ')'" />
+  <g [attr.clip-path]="'url(#body' + uid + ')'">
+    @if (liquid()) {
+      <rect
+        x="60"
+        [attr.y]="liquidY()"
+        width="180"
+        height="180"
+        [attr.fill]="g().mid"
+        opacity=".45"
+      />
+      <ellipse [attr.cx]="150" [attr.cy]="liquidY()" rx="82" ry="6" fill="#fff" opacity=".18" />
+    }
+    <rect x="60" y="140" width="24" height="270" fill="#fff" opacity=".24" />
+    <rect x="88" y="140" width="8" height="270" fill="#fff" opacity=".15" />
+    <rect x="186" y="140" width="60" height="270" [attr.fill]="'url(#sh' + uid + ')'" opacity=".9" />
+    <rect x="60" y="150" width="184" height="42" [attr.fill]="'url(#sh' + uid + ')'" opacity=".38" />
+    <rect x="60" y="354" width="184" height="54" [attr.fill]="'url(#sh' + uid + ')'" opacity=".48" />
+  </g>
+  <path [attr.d]="s().body" [attr.fill]="'url(#rim' + uid + ')'" />
+  <path [attr.d]="s().body" fill="none" stroke="#000" stroke-opacity=".17" stroke-width="1" />
+
+  <rect
+    [attr.x]="labelX()"
+    [attr.y]="labelY()"
+    [attr.width]="labelW()"
+    [attr.height]="labelH()"
+    [attr.fill]="labelFill()"
+    opacity=".97"
+  />
+  <rect
+    [attr.x]="labelX() + 0.5"
+    [attr.y]="labelY() + 0.5"
+    [attr.width]="labelW() - 1"
+    [attr.height]="labelH() - 1"
+    fill="none"
+    [attr.stroke]="ink() ? '#000' : '#7E6136'"
+    stroke-opacity=".22"
+  />
+  <text
+    [attr.x]="labMid()"
+    [attr.y]="brandY()"
+    text-anchor="middle"
+    font-family="Cormorant Garamond, serif"
+    [attr.font-size]="brandSize()"
+    font-weight="500"
+    [attr.letter-spacing]="brandTracking()"
+    [attr.fill]="labelInk()"
+  >
+    SEHR
+  </text>
+  <rect
+    [attr.x]="labMid() - 12"
+    [attr.y]="ruleY()"
+    width="24"
+    height=".7"
+    [attr.fill]="labelInk()"
+    opacity=".4"
+  />
+  <text
+    [attr.x]="labMid()"
+    [attr.y]="noY()"
+    text-anchor="middle"
+    font-family="Inter, sans-serif"
+    [attr.font-size]="smallSize()"
+    letter-spacing="1.9"
+    [attr.fill]="labelInk()"
+    opacity=".78"
+  >
+    NO. {{ no() }}
+  </text>
+  <text
+    [attr.x]="labMid()"
+    [attr.y]="kindY()"
+    text-anchor="middle"
+    font-family="Inter, sans-serif"
+    [attr.font-size]="tinySize()"
+    letter-spacing="1.2"
+    [attr.fill]="labelInk()"
+    opacity=".5"
+  >
+    EXTRAIT DE PARFUM
+  </text>
+  <text
+    [attr.x]="labMid()"
+    [attr.y]="mlY()"
+    text-anchor="middle"
+    font-family="Inter, sans-serif"
+    [attr.font-size]="tinySize()"
+    letter-spacing="1.2"
+    [attr.fill]="labelInk()"
+    opacity=".5"
+  >
+    50 ML
+  </text>
+</svg>

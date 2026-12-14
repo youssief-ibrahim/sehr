@@ -1,0 +1,133 @@
+<aside class="text-[13px]">
+  <h6 class="mb-4 flex justify-between text-eyebrow font-medium uppercase tracking-[.22em] text-ink">
+    Filter
+  </h6>
+
+  <div class="border-b border-line pb-[22px]">
+    <h6 class="mb-4 text-eyebrow font-medium uppercase tracking-[.22em] text-ink">Family</h6>
+    @for (option of facets().families; track option.value) {
+      <button
+        type="button"
+        class="flex w-full items-center gap-[11px] py-[7px] text-left text-copy text-ink-3"
+        [attr.aria-pressed]="hasFamily(option.value)"
+        (click)="toggleFamily(option.value)"
+      >
+        <span
+          class="flex h-3.5 w-3.5 flex-none items-center justify-center border"
+          [class]="hasFamily(option.value) ? 'border-ink bg-ink' : 'border-ink/35'"
+        >
+          <app-icon name="check" [class.opacity-0]="!hasFamily(option.value)" />
+        </span>
+        <span class="h-[9px] w-[9px] rounded-full" [style.background]="option.colour"></span>
+        <span>{{ option.value }}</span>
+        <span class="ml-auto text-[11px] text-muted-2 tnum">{{ option.count }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="border-b border-line py-[22px]">
+    <h6 class="mb-4 text-eyebrow font-medium uppercase tracking-[.22em] text-ink">Concentration</h6>
+    @for (option of facets().concentrations; track option.value) {
+      <button
+        type="button"
+        class="flex w-full items-center gap-[11px] py-[7px] text-left text-copy text-ink-3"
+        [attr.aria-pressed]="hasConcentration(option.value)"
+        (click)="toggleConcentration(option.value)"
+      >
+        <span
+          class="flex h-3.5 w-3.5 flex-none items-center justify-center border"
+          [class]="hasConcentration(option.value) ? 'border-ink bg-ink' : 'border-ink/35'"
+        >
+          <app-icon name="check" [class.opacity-0]="!hasConcentration(option.value)" />
+        </span>
+        <span>{{ option.value }}</span>
+        <span class="ml-auto text-[11px] text-muted-2 tnum">{{ option.count }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="border-b border-line py-[22px]">
+    <h6 class="mb-4 text-eyebrow font-medium uppercase tracking-[.22em] text-ink">Size</h6>
+    @for (option of facets().sizes; track option.value) {
+      <button
+        type="button"
+        class="flex w-full items-center gap-[11px] py-[7px] text-left text-copy text-ink-3"
+        [attr.aria-pressed]="hasSize(option.value)"
+        (click)="toggleSize(option.value)"
+      >
+        <span
+          class="flex h-3.5 w-3.5 flex-none items-center justify-center border"
+          [class]="hasSize(option.value) ? 'border-ink bg-ink' : 'border-ink/35'"
+        >
+          <app-icon name="check" [class.opacity-0]="!hasSize(option.value)" />
+        </span>
+        <span>{{ option.value }} ml</span>
+        <span class="ml-auto text-[11px] text-muted-2 tnum">{{ option.count }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="border-b border-line py-[22px]">
+    <h6
+      class="mb-4 flex items-baseline justify-between text-eyebrow font-medium uppercase tracking-[.22em] text-ink"
+    >
+      Price
+      <span class="text-[10px] font-normal normal-case tracking-[.06em] text-muted-2 tnum">
+        {{ minLabel() }} — {{ maxLabel() }}
+      </span>
+    </h6>
+
+    <div class="relative mt-1 h-3">
+      <div class="absolute inset-x-0 top-1.5 h-0.5 bg-ink/16"></div>
+      <div
+        class="absolute top-1.5 h-0.5 bg-ink"
+        [style.left.%]="fillLeft()"
+        [style.right.%]="fillRight()"
+      ></div>
+      <input
+        type="range"
+        class="range"
+        [min]="bounds().min"
+        [max]="bounds().max"
+        step="50"
+        [value]="state().minPrice"
+        aria-label="Lowest price"
+        (input)="onMinPrice($any($event.target).value)"
+      />
+      <input
+        type="range"
+        class="range"
+        [min]="bounds().min"
+        [max]="bounds().max"
+        step="50"
+        [value]="state().maxPrice"
+        aria-label="Highest price"
+        (input)="onMaxPrice($any($event.target).value)"
+      />
+    </div>
+
+    <div class="mt-3 flex justify-between text-[10.5px] text-muted-2 tnum">
+      <span>{{ minLabel() }}</span>
+      <span>{{ maxLabel() }}</span>
+    </div>
+  </div>
+
+  <div class="py-[22px]">
+    <h6 class="mb-4 text-eyebrow font-medium uppercase tracking-[.22em] text-ink">Availability</h6>
+    <button
+      type="button"
+      class="flex w-full items-center gap-[11px] py-[7px] text-left text-copy text-ink-3"
+      [attr.aria-pressed]="state().availability === 'in-stock'"
+      (click)="setAvailability('in-stock')"
+    >
+      <span
+        class="flex h-3.5 w-3.5 flex-none items-center justify-center border"
+        [class]="state().availability === 'in-stock' ? 'border-ink bg-ink' : 'border-ink/35'"
+      >
+        <app-icon name="check" [class.opacity-0]="state().availability !== 'in-stock'" />
+      </span>
+      <span>In stock</span>
+      <span class="ml-auto text-[11px] text-muted-2 tnum">{{ facets().inStock }}</span>
+    </button>
+  </div>
+</aside>

@@ -1,0 +1,263 @@
+<div class="wrap">
+  <app-crumbs [items]="crumbs" />
+</div>
+
+<div class="wrap border-b border-line pb-12">
+  <div class="eyebrow">The maison</div>
+  <h1 class="mt-4 max-w-[760px] font-display text-title font-light">
+    Composed in Cairo,<br />since 2016.
+  </h1>
+  <p class="mt-6 max-w-[560px] text-body leading-[1.78] text-ink-3">
+    Sehr began in a two-room studio in Zamalek with a single brief: make perfume that smells like a
+    room rather than a person. A decade later the method has not changed — raw materials bought in
+    small lots, macerated in the dark, bottled by hand.
+  </p>
+</div>
+
+<section id="story" class="border-b border-line">
+  <div class="wrap grid gap-8 py-14 lg:grid-cols-[300px_1fr] lg:gap-16 lg:py-16">
+    <div>
+      <div class="eyebrow">01 — Our story</div>
+      <h2 class="mt-3 font-display text-[clamp(24px,2.6vw,34px)] leading-[1.1]">
+        Two rooms<br />in Zamalek
+      </h2>
+    </div>
+    <div class="max-w-[640px]">
+      <p class="text-[14.5px] leading-[1.82] text-ink-3">
+        The first studio held a sink, a set of beakers and a secondhand refrigerator for the
+        materials that had to stay cold. There was no shop front. The first forty bottles went to
+        people who came to the door.
+      </p>
+      <p class="mt-4 text-[14.5px] leading-[1.82] text-ink-3">
+        What we kept from that year is the scale. We still compose in batches of four hundred, still
+        buy the oud by the drum, and still smell every batch on skin before it is released. What we
+        added is time: six months of rest in stainless steel, in the dark, before anything is
+        bottled.
+      </p>
+      <p class="mt-4 text-[14.5px] leading-[1.82] text-ink-3">
+        The maison has three addresses now — Cairo, Paris, Riyadh — but the compositions are made in
+        one place, and the person who signs off on a batch is the same person who bought the
+        materials.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="workshop" class="border-b border-line">
+  <div class="wrap grid gap-8 py-14 lg:grid-cols-[300px_1fr] lg:gap-16 lg:py-16">
+    <div>
+      <div class="eyebrow">02 — The atelier</div>
+      <h2 class="mt-3 font-display text-[clamp(24px,2.6vw,34px)] leading-[1.1]">
+        A room that<br />smells of everything
+      </h2>
+    </div>
+    <div class="max-w-[640px]">
+      <p class="text-[14.5px] leading-[1.82] text-ink-3">
+        The atelier is one long room with a stone floor, kept cool on purpose. Amber and oud resins
+        do not like heat, and a room that holds eleven litres of them smells of the whole catalogue
+        at once — which is why nothing is evaluated there. Tasting happens on the terrace, in
+        moving air, on paper and then on skin.
+      </p>
+      <p class="mt-4 text-[14.5px] leading-[1.82] text-ink-3">
+        Bottling is done by two people, by hand, at a table by the window. Each flacon is filled,
+        capped, weighed and labelled in the same pass, and the batch year is written inside the box
+        by the person who filled it.
+      </p>
+      <div class="mt-8 grid grid-cols-3 border-t border-line pt-6">
+        @for (fact of facts; track fact.label; let first = $first) {
+          <div [class]="first ? '' : 'border-l border-line pl-6'">
+            <b class="block font-display text-[32px] font-normal leading-none">{{ fact.value }}</b>
+            <i class="mt-2 block text-[10px] font-medium not-italic uppercase tracking-[.18em] text-muted-2">
+              {{ fact.label }}
+            </i>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="perfumer" class="border-b border-line bg-ink py-14 text-cream lg:py-[70px]">
+  <div class="wrap grid items-start gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-20">
+    <div>
+      <div class="eyebrow eyebrow-dark">03 — The perfumer</div>
+      <blockquote
+        class="mt-6 font-display text-[clamp(26px,3vw,38px)] font-light leading-[1.24] tracking-[-.01em] text-cream"
+      >
+        “We compose in batches of four hundred, and we let each accord rest until it stops changing.
+        <em class="italic leading-none text-brass-light">Nothing leaves before it settles.</em>”
+      </blockquote>
+      <div class="mt-8 flex items-center gap-4">
+        <div class="h-px w-11 bg-cream/30"></div>
+        <span class="text-[10px] font-medium uppercase tracking-[.2em] text-cream/60">
+          Ines Haddad — Head Perfumer
+        </span>
+      </div>
+    </div>
+    <div>
+      <p class="text-[14px] leading-[1.8] text-cream-62">
+        Ines trained in Grasse and came back to Cairo in 2014 with a notebook of formulas she had
+        never been allowed to make. The first three compositions in the collection are from that
+        notebook. She still writes by hand, and still keeps the strips from every batch in a box
+        labelled with the month.
+      </p>
+      <p class="mt-4 text-[14px] leading-[1.8] text-cream-62">
+        She buys every material herself, which means the collection has a limit: nothing is released
+        in a year in which the raw material cannot be found at the quality she wants. Three of the
+        twelve are sold out for exactly that reason.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="border-b border-line">
+  <div class="wrap grid gap-8 py-14 lg:grid-cols-[300px_1fr] lg:gap-16 lg:py-16">
+    <div>
+      <div class="eyebrow">04 — The method</div>
+      <h2 class="mt-3 font-display text-[clamp(24px,2.6vw,34px)] leading-[1.1]">
+        Four steps,<br />none of them short
+      </h2>
+    </div>
+    <div class="grid max-w-[640px] gap-px bg-line">
+      <div class="bg-paper p-6">
+        <div class="font-display text-[26px] leading-none text-brass">i.</div>
+        <h3 class="mt-3 text-[15px] font-medium">Buy small</h3>
+        <p class="mt-2 text-copy leading-[1.72] text-muted">
+          Materials are bought in lots small enough to smell each one. A standing contract would be
+          cheaper and would make the compositions identical year after year.
+        </p>
+      </div>
+      <div class="bg-paper p-6">
+        <div class="font-display text-[26px] leading-none text-brass">ii.</div>
+        <h3 class="mt-3 text-[15px] font-medium">Macerate in the dark</h3>
+        <p class="mt-2 text-copy leading-[1.72] text-muted">
+          The concentrate rests in stainless steel, unlit, at room temperature. Nothing is filtered
+          and nothing is hurried.
+        </p>
+      </div>
+      <div class="bg-paper p-6">
+        <div class="font-display text-[26px] leading-none text-brass">iii.</div>
+        <h3 class="mt-3 text-[15px] font-medium">Rest six months</h3>
+        <p class="mt-2 text-copy leading-[1.72] text-muted">
+          A batch that has not settled does not leave the building. We will move a release before we
+          move this date.
+        </p>
+      </div>
+      <div class="bg-paper p-6">
+        <div class="font-display text-[26px] leading-none text-brass">iv.</div>
+        <h3 class="mt-3 text-[15px] font-medium">Bottle by hand</h3>
+        <p class="mt-2 text-copy leading-[1.72] text-muted">
+          Two people, one table, four hundred flacons at a time. Each box carries the batch year in
+          the hand of whoever filled it.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="materials" class="border-b border-line">
+  <div class="wrap grid gap-8 py-14 lg:grid-cols-[300px_1fr] lg:gap-16 lg:py-16">
+    <div>
+      <div class="eyebrow">05 — Materials</div>
+      <h2 class="mt-3 font-display text-[clamp(24px,2.6vw,34px)] leading-[1.1]">
+        Traceable,<br />or not at all
+      </h2>
+    </div>
+    <div class="max-w-[640px]">
+      <p class="text-[14.5px] leading-[1.82] text-ink-3">
+        Every material in the collection can be traced to the distiller who made it: Laotian oud
+        bought by the drum in November, Taif rose distilled the same day it is picked, Haitian
+        vetiver distilled twice and left to settle, orris butter from rhizomes dried for three years.
+      </p>
+      <p class="mt-4 text-[14.5px] leading-[1.82] text-ink-3">
+        We use synthetics where they are the better material — white musk, cashmeran, the aldehydes
+        that give a citrus its edge. What we do not do is use a synthetic to replace a natural that
+        has run out, or to make a composition cheaper without saying so.
+      </p>
+      <ul class="mt-6 flex flex-col gap-3 border-t border-line pt-6">
+        @for (rule of ['No material we cannot trace to a distiller', 'No reformulation to cover a shortage', 'No release before the batch settles', 'No batch released without the perfumer smelling it on skin']; track rule) {
+          <li class="flex gap-3 text-copy leading-[1.6] text-muted">
+            <span class="mt-[7px] h-px w-4 flex-none bg-brass"></span>
+            <span>{{ rule }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ritual" class="border-b border-line">
+  <div class="wrap grid gap-8 py-14 lg:grid-cols-[300px_1fr] lg:gap-16 lg:py-16">
+    <div>
+      <div class="eyebrow">06 — The ritual</div>
+      <h2 class="mt-3 font-display text-[clamp(24px,2.6vw,34px)] leading-[1.1]">
+        Three rules<br />we keep
+      </h2>
+    </div>
+    <div class="grid max-w-[640px] border-t border-line md:grid-cols-3">
+      @for (step of ritual; track step.numeral; let first = $first) {
+        <div
+          class="py-6 md:pr-6"
+          [class]="first ? '' : 'border-t border-line md:border-l md:border-t-0 md:pl-6'"
+        >
+          <div class="font-display text-[28px] leading-none text-brass">{{ step.numeral }}</div>
+          <h3 class="mb-2 mt-3 text-[15px] font-medium">{{ step.title }}</h3>
+          <p class="text-copy leading-[1.7] text-muted">{{ step.body }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="flacon" class="border-b border-line">
+  <div class="wrap grid gap-8 py-14 lg:grid-cols-[300px_1fr] lg:gap-16 lg:py-16">
+    <div>
+      <div class="eyebrow">07 — The flacon</div>
+      <h2 class="mt-3 font-display text-[clamp(24px,2.6vw,34px)] leading-[1.1]">
+        Kept,<br />not replaced
+      </h2>
+    </div>
+    <div class="max-w-[640px]">
+      <p class="text-[14.5px] leading-[1.82] text-ink-3">
+        Every flacon is refillable. Bring it back to the atelier and we fill it from the drum, or ask
+        for a refill and keep the bottle for as long as you keep the scent. The collar and cap are
+        brass and can be replaced on their own.
+      </p>
+      <a routerLink="/care" fragment="refills" class="linkline group mt-7">
+        How refills work
+        <app-icon name="arrow" class="transition-transform duration-200 group-hover:translate-x-1" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="border-b border-line py-8">
+  <div class="wrap flex flex-col items-center justify-center gap-4 sm:gap-8 lg:flex-row lg:gap-[54px]">
+    <div class="text-[9.5px] font-medium uppercase tracking-[.24em] text-muted-2">As seen in</div>
+    <div
+      class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-display text-[19px] tracking-[.05em] text-ink/40 sm:text-[23px] lg:gap-x-12"
+    >
+      @for (item of press; track item.name) {
+        <span [class.italic]="item.italic">{{ item.name }}</span>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="bg-paper-2">
+  <div class="wrap flex flex-col justify-between gap-8 py-14 lg:flex-row lg:items-center lg:py-16">
+    <div>
+      <div class="eyebrow">Next</div>
+      <h3 class="mt-4 font-display text-[clamp(26px,2.8vw,38px)] leading-[1.08]">
+        Read how<br />a batch is made.
+      </h3>
+    </div>
+    <div class="flex flex-wrap items-center gap-6">
+      <a routerLink="/collection" class="btn">See the collection</a>
+      <a routerLink="/journal" class="linkline group">
+        The journal
+        <app-icon name="arrow" class="transition-transform duration-200 group-hover:translate-x-1" />
+      </a>
+    </div>
+  </div>
+</section>

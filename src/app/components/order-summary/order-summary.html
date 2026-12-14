@@ -1,0 +1,107 @@
+<aside class="border border-line bg-paper-2 px-6 pb-[30px] pt-[34px] sm:px-8 lg:sticky lg:top-6">
+  <h4 class="mb-1.5 font-display text-[26px] leading-none">Order summary</h4>
+  <div class="mb-6 text-note text-muted">{{ summaryLine() }}</div>
+
+  <div class="mb-[22px]">
+    <div class="mb-2.5 h-0.5 bg-ink/12">
+      <b class="block h-full bg-sage" [style.width.%]="deliveryProgress()"></b>
+    </div>
+    <p class="text-[11px] tracking-[.02em] text-sage">
+      @if (deliveryUnlocked()) {
+        Complimentary delivery unlocked — arrives 2–4 working days.
+      } @else {
+        Add {{ deliveryRemaining() }} to unlock complimentary delivery.
+      }
+    </p>
+  </div>
+
+  <div class="flex items-baseline justify-between py-3 text-copy text-ink-3">
+    <span>Subtotal</span><span class="font-medium tnum">{{ subtotal() }}</span>
+  </div>
+  <div class="flex items-baseline justify-between py-3 text-copy text-ink-3">
+    <span>Delivery</span>
+    @if (deliveryFee() > 0) {
+      <span class="font-medium tnum">{{ deliveryFeeLabel() }}</span>
+    } @else {
+      <span class="font-normal text-sage">Complimentary</span>
+    }
+  </div>
+  <div class="flex items-baseline justify-between py-3 text-copy text-ink-3">
+    <span>Two 2 ml samples</span><span class="font-normal text-sage">Included</span>
+  </div>
+  <div class="flex items-baseline justify-between py-3 text-copy text-ink-3">
+    <span>Gift wrap</span>
+    <span class="font-normal" [class]="giftWrap() ? 'text-sage' : 'text-muted'">
+      {{ giftWrap() ? 'Included' : 'Not added' }}
+    </span>
+  </div>
+
+  @if (promo(); as code) {
+    <div class="flex items-baseline justify-between py-3 text-copy text-ink-3">
+      <span class="flex items-center gap-2">
+        {{ code }}
+        <button type="button" class="text-muted underline underline-offset-2" (click)="removePromo()">
+          remove
+        </button>
+      </span>
+      <span class="font-medium text-sage tnum">− {{ discount() }}</span>
+    </div>
+  } @else {
+    <form class="mb-2 mt-[18px] flex border border-line bg-paper" (submit)="applyPromo($event)">
+      <input
+        class="flex-1 bg-transparent px-3.5 py-[13px] text-[12px] outline-none placeholder:text-muted-2"
+        placeholder="Promotion code"
+        [value]="code()"
+        (input)="onCode($any($event.target).value)"
+      />
+      <button
+        type="submit"
+        class="border-l border-line px-4 text-mini font-medium uppercase tracking-[.18em]"
+      >
+        Apply
+      </button>
+    </form>
+    @if (promoError(); as error) {
+      <p class="mb-2 text-[11px] text-wine">{{ error }}</p>
+    }
+  }
+
+  <div class="mt-2.5 flex items-baseline justify-between border-t border-line pb-1.5 pt-[22px]">
+    <span class="text-label font-medium uppercase">Total</span>
+    <b class="font-display text-[32px] font-normal tnum">{{ total() }}</b>
+  </div>
+  <div class="mb-5 text-right text-[10.5px] text-muted-2">Includes 14% VAT</div>
+
+  @if (showCheckout()) {
+    <button
+      type="button"
+      class="btn btn-wine btn-full disabled:cursor-not-allowed disabled:bg-ink/40"
+      [disabled]="isEmpty()"
+      (click)="checkout.emit()"
+    >
+      {{ isEmpty() ? 'Your bag is empty' : 'Proceed to delivery' }}
+    </button>
+  }
+
+  <div class="mt-[22px] flex items-center justify-center gap-2">
+    @for (method of ['VISA', 'MASTERCARD', 'MEEZA', 'APPLE PAY']; track method) {
+      <span
+        class="border border-line bg-white/50 px-2.5 py-1.5 text-[8.5px] font-medium tracking-[.1em] text-ink-3"
+      >
+        {{ method }}
+      </span>
+    }
+  </div>
+
+  <div class="mt-[18px] flex flex-col gap-[9px]">
+    <div class="flex items-center gap-[9px] text-[11px] text-muted">
+      <app-icon name="truck" /><span>Dispatched from Cairo, tracked</span>
+    </div>
+    <div class="flex items-center gap-[9px] text-[11px] text-muted">
+      <app-icon name="return" /><span>30-day returns, bottle unopened</span>
+    </div>
+    <div class="flex items-center gap-[9px] text-[11px] text-muted">
+      <app-icon name="leaf" /><span>Refill available in the atelier</span>
+    </div>
+  </div>
+</aside>

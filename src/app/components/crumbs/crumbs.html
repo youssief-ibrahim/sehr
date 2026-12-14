@@ -1,0 +1,14 @@
+<div
+      class="flex items-center gap-2.5 py-[26px] text-label uppercase tracking-[.14em] text-muted-2"
+    >
+      @for (crumb of items(); track crumb.label; let last = $last) {
+        @if (crumb.route && !last) {
+          <a [routerLink]="crumb.route" class="transition-colors hover:text-ink-3">{{ crumb.label }}</a>
+        } @else {
+          <b class="font-medium" [class]="last ? 'text-ink-3' : ''">{{ crumb.label }}</b>
+        }
+        @if (!last) {
+          <i class="not-italic opacity-50">/</i>
+        }
+      }
+    </div>

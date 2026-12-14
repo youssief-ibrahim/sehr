@@ -1,0 +1,25 @@
+<div
+      class="flex items-center justify-between border border-line-strong"
+      [class]="small() ? 'h-9 w-24 px-3 text-[12px]' : 'h-[52px] w-[124px] px-4 text-[13px]'"
+      [class.opacity-40]="disabled()"
+    >
+      <button
+        type="button"
+        class="flex items-center py-1 text-ink-3 transition-opacity hover:opacity-60 disabled:cursor-not-allowed disabled:opacity-30"
+        [disabled]="disabled() || (!removeAtMin() && value() <= min())"
+        [attr.aria-label]="removeAtMin() && value() <= min() ? 'Remove from bag' : 'Decrease quantity'"
+        (click)="step(-1)"
+      >
+        <app-icon name="minus" />
+      </button>
+      <b class="font-medium tnum">{{ value() }}</b>
+      <button
+        type="button"
+        class="flex items-center py-1 text-ink-3 transition-opacity hover:opacity-60 disabled:cursor-not-allowed disabled:opacity-30"
+        [disabled]="disabled() || value() >= max()"
+        aria-label="Increase quantity"
+        (click)="step(1)"
+      >
+        <app-icon name="plus" />
+      </button>
+    </div>

@@ -1,0 +1,52 @@
+<footer class="overflow-hidden bg-ink pt-[64px] text-cream-72 sm:pt-[78px]">
+  <div class="wrap">
+    <div class="grid gap-10 pb-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-[50px]">
+      <div>
+        <div class="font-display text-[26px] font-medium tracking-[.44em] text-cream indent-[.44em]">SEHR</div>
+        <p class="mt-5 max-w-[280px] text-small leading-[1.75] text-cream-50">
+          Maison de parfum, composed in Cairo since 2016. Small batches, six months of rest, nothing
+          released before it settles.
+        </p>
+        <div class="mt-6 flex gap-[14px] text-[11px] text-cream-50">Cairo · Paris · Riyadh</div>
+      </div>
+
+      @for (column of columns; track column.heading) {
+        <div>
+          <h5 class="mb-5 text-mini font-medium uppercase tracking-[.22em] text-cream-42">
+            {{ column.heading }}
+          </h5>
+          <ul class="flex list-none flex-col gap-[11px]">
+            @for (item of column.items; track item.label) {
+              <li>
+                <a [routerLink]="item.route" class="text-small text-cream-72 transition-colors hover:text-cream">
+                  {{ item.label }}
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+
+    <div
+      class="flex flex-col gap-4 border-t border-line-dark-soft py-[22px] text-[10px] tracking-[.1em] text-cream-40 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div class="flex flex-wrap gap-x-[26px] gap-y-2">
+        <span>{{ copyright }}</span>
+        <a routerLink="/care" fragment="privacy" class="transition-colors hover:text-cream">Privacy</a>
+      </div>
+      <div class="flex flex-wrap gap-x-[26px] gap-y-2">
+        @for (item of meta; track item) {
+          <span>{{ item }}</span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="select-none pb-[14px] text-center font-display text-mega font-light tracking-[.16em] text-cream/[0.06] indent-[.16em]"
+    aria-hidden="true"
+  >
+    SEHR
+  </div>
+</footer>

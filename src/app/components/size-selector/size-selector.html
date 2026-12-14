@@ -1,0 +1,26 @@
+<div class="mt-[26px] flex gap-3">
+      @for (size of sizes(); track size.ml) {
+        <button
+          type="button"
+          class="flex flex-1 flex-col items-center gap-[5px] border px-[10px] py-[14px] transition-colors"
+          [class]="
+            size.ml === value()
+              ? 'border-ink bg-ink text-cream'
+              : 'border-line bg-white/40 text-ink hover:border-ink/40'
+          "
+          [class.cursor-not-allowed]="size.stock === 0"
+          [class.opacity-50]="size.stock === 0"
+          [disabled]="size.stock === 0"
+          [attr.aria-pressed]="size.ml === value()"
+          (click)="value.set(size.ml)"
+        >
+          <b class="text-[12.5px] font-medium tracking-[.04em]">{{ size.ml }} ml</b>
+          <i
+            class="text-[11px] not-italic tnum"
+            [class]="size.ml === value() ? 'text-cream-62' : 'text-muted'"
+          >
+            {{ size.stock === 0 ? 'Sold out' : price(size.price) }}
+          </i>
+        </button>
+      }
+    </div>

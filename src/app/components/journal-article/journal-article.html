@@ -1,0 +1,76 @@
+@if (article(); as article) {
+  <div class="wrap">
+    <app-crumbs [items]="crumbs()" />
+  </div>
+
+  <article class="wrap pb-16 lg:pb-20">
+    <header class="max-w-[720px] border-b border-line pb-10">
+      <div class="eyebrow">{{ article.kicker }}</div>
+      <h1 class="mt-4 font-display text-title font-light">{{ article.title }}</h1>
+      <p class="mt-5 max-w-[600px] text-body leading-[1.75] text-ink-3">{{ article.standfirst }}</p>
+      <div class="mt-7 flex flex-wrap items-center gap-4 text-[10.5px] uppercase tracking-[.16em] text-muted-2">
+        <span>{{ date(article.date) }}</span>
+        <span class="opacity-50">·</span>
+        <span>{{ article.readMinutes }} min read</span>
+        <span class="opacity-50">·</span>
+        <span>The atelier, Cairo</span>
+      </div>
+    </header>
+
+    <div class="mt-10 max-w-[640px]">
+      @for (section of article.sections; track $index) {
+        @if (section.heading) {
+          <h2 class="mt-10 font-display text-[27px] leading-[1.15]">{{ section.heading }}</h2>
+        }
+        @for (paragraph of section.paragraphs; track $index) {
+          <p class="mt-4 text-[14.5px] leading-[1.82] text-ink-3">{{ paragraph }}</p>
+        }
+      }
+    </div>
+
+    <div class="mt-12 flex flex-wrap items-center gap-6 border-t border-line pt-8">
+      <a routerLink="/journal" class="linkline group">
+        All pieces
+        <app-icon name="arrow" class="transition-transform duration-200 group-hover:translate-x-1" />
+      </a>
+      <a routerLink="/collection" class="linkline group">
+        The collection
+        <app-icon name="arrow" class="transition-transform duration-200 group-hover:translate-x-1" />
+      </a>
+    </div>
+  </article>
+
+  <section class="border-t border-line bg-paper-2 py-14 lg:py-16">
+    <div class="wrap">
+      <div class="flex items-end justify-between border-b border-line pb-6">
+        <div class="eyebrow">More from the journal</div>
+        <a routerLink="/journal" class="linkline border-none p-0 text-[9.5px]">Index</a>
+      </div>
+      <div class="mt-8 grid gap-8 md:grid-cols-2">
+        @for (other of more(); track other.slug) {
+          <a [routerLink]="['/journal', other.slug]" class="group">
+            <div class="eyebrow">{{ other.kicker }}</div>
+            <h3 class="mt-2.5 font-display text-[24px] leading-[1.14] transition-colors group-hover:text-wine">
+              {{ other.title }}
+            </h3>
+            <p class="mt-2 text-copy leading-[1.7] text-muted">{{ other.standfirst }}</p>
+            <div class="mt-3 text-[10.5px] uppercase tracking-[.16em] text-muted-2">
+              {{ date(other.date) }} · {{ other.readMinutes }} min
+            </div>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+} @else {
+  <div class="wrap py-24">
+    <div class="mx-auto max-w-[520px] border border-line bg-paper-2 px-8 py-16 text-center">
+      <div class="eyebrow">Not in the journal</div>
+      <h1 class="mt-4 font-display text-[36px] leading-tight">That piece isn't here.</h1>
+      <p class="mt-4 text-copy text-muted">
+        Everything the atelier has written is on the journal index.
+      </p>
+      <a routerLink="/journal" class="btn mt-7">Read the journal</a>
+    </div>
+  </div>
+}

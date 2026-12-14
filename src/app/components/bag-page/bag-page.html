@@ -1,0 +1,405 @@
+<div class="wrap">
+  <app-crumbs [items]="crumbs" />
+
+  @if (step() === 4) {
+    <div class="flex flex-col gap-6 pb-8 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <h1 class="font-display text-title font-light">Thank you</h1>
+        <p class="mt-3 text-small text-muted">
+          Order {{ orderNumber() }} is written out and waiting in WhatsApp.
+        </p>
+      </div>
+      <a routerLink="/collection" class="linkline group lg:mb-1.5">
+        Back to the collection
+        <app-icon name="arrow" class="transition-transform duration-200 group-hover:translate-x-1" />
+      </a>
+    </div>
+  } @else {
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+      <div>
+        <h1 class="font-display text-title font-light">Your bag</h1>
+        <p class="mt-3 text-small text-muted">
+          @if (itemCount()) {
+            {{ countWord() }} {{ itemCount() === 1 ? 'fragrance' : 'fragrances' }}, reserved for 60
+            minutes.
+          } @else {
+            Nothing in the bag yet.
+          }
+        </p>
+      </div>
+      <a routerLink="/collection" class="linkline group self-start lg:mb-1.5">
+        Continue shopping
+        <app-icon name="arrow" class="transition-transform duration-200 group-hover:translate-x-1" />
+      </a>
+    </div>
+
+    <div class="flex items-center gap-3 pb-10 pt-[30px] sm:gap-0">
+      @for (item of [{ n: 1, label: 'Bag' }, { n: 2, label: 'Delivery' }, { n: 3, label: 'Payment' }]; track item.n) {
+        <button
+          type="button"
+          class="flex items-center gap-3 text-mini font-medium uppercase tracking-[.2em]"
+          [class]="step() >= item.n ? 'text-ink' : 'text-muted-2'"
+          (click)="goToStep($any(item.n))"
+        >
+          <i
+            class="flex h-[22px] w-[22px] items-center justify-center rounded-full border text-[9px] not-italic"
+            [class]="step() >= item.n ? 'border-ink bg-ink text-cream' : 'border-line'"
+          >
+            {{ item.n }}
+          </i>
+          {{ item.label }}
+        </button>
+        @if (item.n < 3) {
+          <div class="mx-4 h-px flex-1 bg-line sm:mx-[22px]"></div>
+        }
+      }
+    </div>
+  }
+</div>
+
+@if (step() === 4) {
+  <div class="wrap pb-24">
+    <div class="mx-auto max-w-[620px] border border-line bg-paper-2 px-8 py-14 text-center">
+      <div class="eyebrow">Order ready</div>
+      <h2 class="mt-4 font-display text-[34px] leading-tight">Send it on WhatsApp</h2>
+      <p class="mt-4 text-copy text-muted">
+        WhatsApp has opened with order {{ orderNumber() }} written out: every flacon with its size and
+        line total, the subtotal, any discount, delivery and the grand total of {{ orderTotal() }},
+        with your name and number. Press send there and the atelier replies to confirm delivery.
+      </p>
+      <p class="mt-6 text-[11px] uppercase tracking-[.16em] text-muted-2">
+        Nothing has been charged here. Payment is arranged in the chat.
+      </p>
+      <a
+        [href]="whatsappLink()"
+        target="_blank"
+        rel="noopener"
+        class="btn mt-7"
+      >
+        Open WhatsApp again
+      </a>
+      <div class="mt-5">
+        <a routerLink="/collection" class="linkline border-none text-[10px]">Continue shopping</a>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="wrap grid items-start gap-10 pb-24 lg:grid-cols-[1fr_430px] lg:gap-16">
+    <div>
+      @if (step() === 1) {
+        @if (lines().length) {
+          @for (line of lines(); track line.productId + '-' + line.ml; let first = $first) {
+            <div
+              class="grid grid-cols-[92px_1fr] items-start gap-5 border-b border-line py-[26px] sm:grid-cols-[132px_1fr_auto] sm:gap-6"
+              [class.pt-0]="first"
+            >
+              <a
+                [routerLink]="['/product', line.productId]"
+                class="flex aspect-[1/1.1] items-center justify-center bg-card"
+              >
+                <span class="block w-[66%]">
+                  <app-bottle
+                    [glass]="line.product.glass"
+                    [cap]="look(line.product).cap"
+                    [label]="look(line.product).label"
+                    [liquid]="look(line.product).liquid"
+                    [no]="line.product.no"
+                  />
+                </span>
+              </a>
+
+              <div>
+                <div class="flex items-baseline justify-between gap-3 sm:block">
+                  <a
+                    [routerLink]="['/product', line.productId]"
+                    class="font-display text-name-lg leading-[1.05]"
+                  >
+                    {{ line.product.name }}
+                  </a>
+                  <b class="whitespace-nowrap text-[14px] font-medium tnum sm:hidden">
+                    {{ egp(line.lineTotal) }}
+                  </b>
+                </div>
+                <div class="mt-[7px] text-note tracking-[.03em] text-muted">
+                  {{ line.detail }}
+                </div>
+                <div class="mt-5 flex flex-wrap items-center gap-5 sm:gap-[22px]">
+                  <app-quantity-stepper
+                    [small]="true"
+                    [value]="line.qty"
+                    [max]="line.stock"
+                    [removeAtMin]="true"
+                    (valueChange)="setQty(line.productId, line.ml, $event)"
+                  />
+                  <button
+                    type="button"
+                    class="border-b border-line-soft pb-0.5 text-mini uppercase tracking-[.16em] text-muted"
+                    (click)="remove(line.productId, line.ml)"
+                  >
+                    Remove
+                  </button>
+                  <button
+                    type="button"
+                    class="border-b border-line-soft pb-0.5 text-mini uppercase tracking-[.16em] text-muted"
+                    (click)="saveForLater(line.productId, line.ml)"
+                  >
+                    Save for later
+                  </button>
+                  @if (line.qty >= line.stock) {
+                    <span class="text-[11px] text-muted-2">Only {{ line.stock }} in stock</span>
+                  }
+                </div>
+              </div>
+
+              <div class="hidden text-right sm:block">
+                <b class="text-[14px] font-medium tnum">{{ egp(line.lineTotal) }}</b>
+                <i class="mt-[5px] block text-[11px] not-italic text-muted-2 tnum">
+                  @if (line.qty > 1) {
+                    {{ unitLabel(line.product, line.ml) }} each
+                  }
+                </i>
+              </div>
+            </div>
+          }
+        } @else {
+          <div class="border border-line bg-paper-2 px-8 py-16 text-center">
+            <h2 class="font-display text-[30px]">Your bag is empty.</h2>
+            <p class="mx-auto mt-3 max-w-[360px] text-copy text-muted">
+              Twelve compositions are waiting, in three concentrations.
+            </p>
+            <a routerLink="/collection" class="btn mt-6">See the collection</a>
+          </div>
+        }
+
+        @if (lines().length) {
+        <div class="mt-[30px] border border-line bg-white/35 px-6 py-[22px]">
+          <h5 class="mb-3 text-eyebrow font-medium uppercase tracking-[.2em]">Add a note to your order</h5>
+          <textarea
+            rows="3"
+            class="h-16 w-full resize-none bg-transparent text-copy leading-[1.6] text-ink-3 outline-none placeholder:text-muted-2"
+            placeholder="A message for the recipient, or delivery instructions. Handwritten on atelier card."
+            [value]="note()"
+            (input)="onNote($any($event.target).value)"
+          ></textarea>
+          <div class="mt-4 flex items-center gap-[11px] border-t border-line-soft pt-4 text-small text-ink-3">
+            <button
+              type="button"
+              class="flex h-3.5 w-3.5 flex-none items-center justify-center border"
+              [class]="giftWrap() ? 'border-ink bg-ink' : 'border-ink/35'"
+              [attr.aria-pressed]="giftWrap()"
+              aria-label="This is a gift"
+              (click)="toggleGift()"
+            >
+              <app-icon name="tick" [class.opacity-0]="!giftWrap()" [class.text-cream]="giftWrap()" />
+            </button>
+            <span>This is a gift — wrap it in the atelier's linen box and leave the price off</span>
+          </div>
+        </div>
+        }
+
+        @if (saved().length) {
+          <div class="mt-10">
+            <div class="border-b border-line pb-4">
+              <div class="label">Saved for later</div>
+            </div>
+            <ul class="mt-4 flex flex-col gap-4">
+              @for (line of savedViews(); track line.productId + '-' + line.ml) {
+                <li class="flex items-center justify-between gap-4 border-b border-line-soft pb-4">
+                  <span class="text-[13px] text-ink-3">
+                    {{ line.product.name }} · {{ line.ml }} ml · {{ line.qty }}
+                  </span>
+                  <span class="flex items-center gap-4">
+                    <button
+                      type="button"
+                      class="text-mini uppercase tracking-[.16em] text-muted underline underline-offset-2"
+                      (click)="moveToBag(line.productId, line.ml)"
+                    >
+                      Move to bag
+                    </button>
+                    <button
+                      type="button"
+                      class="text-mini uppercase tracking-[.16em] text-muted-2 underline underline-offset-2"
+                      (click)="removeSaved(line.productId, line.ml)"
+                    >
+                      Remove
+                    </button>
+                  </span>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        @if (lines().length && completeSet().length) {
+        <div class="mt-11">
+          <div class="flex items-baseline justify-between border-b border-line pb-4">
+            <div class="label">Complete the set</div>
+            <a routerLink="/collection" class="linkline border-none p-0 text-[9.5px] group">
+              View all
+              <app-icon name="arrow" class="transition-transform duration-200 group-hover:translate-x-1" />
+            </a>
+          </div>
+          <div class="mt-6 grid gap-6 sm:grid-cols-2">
+            @for (item of completeSet(); track item.product.id) {
+              <a [routerLink]="['/product', item.product.id]" class="grid grid-cols-[78px_1fr] items-center gap-4">
+                <span
+                  class="flex aspect-square items-center justify-center"
+                  [style.background]="item.product.bg"
+                >
+                  <span class="block w-[58%]">
+                    <app-bottle
+                      [glass]="item.product.glass"
+                      [cap]="item.product.glass === 'bone' ? 'ink' : 'brass'"
+                      [label]="item.product.glass === 'bone' ? 'ink' : 'cream'"
+                      [liquid]="item.product.glass === 'clear'"
+                      [no]="item.product.no"
+                    />
+                  </span>
+                </span>
+                <span>
+                  <span class="block font-display text-[19px] leading-[1.1]">{{ item.product.name }}</span>
+                  <span class="mt-1 block text-[11px] text-muted">
+                    {{ item.product.notes }} · 50 ml
+                  </span>
+                  <span class="mt-1.5 block text-[12px] font-medium tnum">{{ item.price }}</span>
+                </span>
+              </a>
+            }
+          </div>
+        </div>
+        }
+      }
+
+      @if (step() === 2) {
+        <form [formGroup]="delivery" (ngSubmit)="continueToPayment()" class="border border-line bg-paper-2 p-6 sm:p-8">
+          <h2 class="font-display text-[26px]">Where should it go?</h2>
+          <p class="mt-2 text-copy text-muted">
+            Dispatched from Cairo within a day. Complimentary over {{ freeOver }}.
+          </p>
+
+          <div class="mt-7 grid gap-5 sm:grid-cols-2">
+            <label class="block sm:col-span-2">
+              <span class="text-mini uppercase tracking-[.2em] text-muted-2">Full name</span>
+              <input
+                formControlName="name"
+                class="mt-2 w-full border border-line bg-paper px-3 py-3 text-[13px] outline-none focus:border-ink"
+              />
+              @if (showError('name')) {
+                <span class="mt-1 block text-[11px] text-wine">Tell us who it is for.</span>
+              }
+            </label>
+
+            <label class="block">
+              <span class="text-mini uppercase tracking-[.2em] text-muted-2">Email</span>
+              <input
+                type="email"
+                formControlName="email"
+                class="mt-2 w-full border border-line bg-paper px-3 py-3 text-[13px] outline-none focus:border-ink"
+              />
+              @if (showError('email')) {
+                <span class="mt-1 block text-[11px] text-wine">We need a working email.</span>
+              }
+            </label>
+
+            <label class="block">
+              <span class="text-mini uppercase tracking-[.2em] text-muted-2">Phone</span>
+              <input
+                formControlName="phone"
+                class="mt-2 w-full border border-line bg-paper px-3 py-3 text-[13px] outline-none focus:border-ink"
+              />
+              @if (showError('phone')) {
+                <span class="mt-1 block text-[11px] text-wine">The courier will call this number.</span>
+              }
+            </label>
+
+            <label class="block sm:col-span-2">
+              <span class="text-mini uppercase tracking-[.2em] text-muted-2">Address</span>
+              <input
+                formControlName="address"
+                class="mt-2 w-full border border-line bg-paper px-3 py-3 text-[13px] outline-none focus:border-ink"
+              />
+              @if (showError('address')) {
+                <span class="mt-1 block text-[11px] text-wine">Street and building, please.</span>
+              }
+            </label>
+
+            <label class="block">
+              <span class="text-mini uppercase tracking-[.2em] text-muted-2">City</span>
+              <input
+                formControlName="city"
+                class="mt-2 w-full border border-line bg-paper px-3 py-3 text-[13px] outline-none focus:border-ink"
+              />
+            </label>
+
+            <label class="block">
+              <span class="text-mini uppercase tracking-[.2em] text-muted-2">Postcode</span>
+              <input
+                formControlName="postcode"
+                class="mt-2 w-full border border-line bg-paper px-3 py-3 text-[13px] outline-none focus:border-ink"
+              />
+            </label>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <button type="submit" class="btn">Continue to payment</button>
+            <button
+              type="button"
+              class="text-mini uppercase tracking-[.16em] text-muted underline underline-offset-2"
+              (click)="goToStep(1)"
+            >
+              Back to the bag
+            </button>
+          </div>
+        </form>
+      }
+
+      @if (step() === 3) {
+        <div class="border border-line bg-paper-2 p-6 sm:p-8">
+          <h2 class="font-display text-[26px]">How would you like to pay?</h2>
+          <p class="mt-2 text-copy text-muted">
+            Nothing is charged on this site. Placing the order writes it out for WhatsApp, where the
+            atelier confirms the total and how to pay.
+          </p>
+
+          <div class="mt-7 flex flex-col gap-3">
+            @for (option of [{ key: 'cod', title: 'Cash on delivery', note: 'Pay the courier when it arrives.' }, { key: 'atelier', title: 'Pay in the atelier', note: 'Collect from Zamalek and settle there.' }]; track option.key) {
+              <button
+                type="button"
+                class="flex items-start gap-4 border px-5 py-4 text-left"
+                [class]="payment() === option.key ? 'border-ink bg-paper' : 'border-line'"
+                [attr.aria-pressed]="payment() === option.key"
+                (click)="payment.set($any(option.key))"
+              >
+                <span
+                  class="mt-1 flex h-3.5 w-3.5 flex-none items-center justify-center rounded-full border"
+                  [class]="payment() === option.key ? 'border-ink' : 'border-ink/35'"
+                >
+                  <span class="h-2 w-2 rounded-full" [class]="payment() === option.key ? 'bg-ink' : ''"></span>
+                </span>
+                <span>
+                  <span class="block text-[13px] font-medium">{{ option.title }}</span>
+                  <span class="mt-1 block text-[11.5px] text-muted">{{ option.note }}</span>
+                </span>
+              </button>
+            }
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <button type="button" class="btn btn-wine" (click)="placeOrder()">
+              Place the order on WhatsApp
+            </button>
+            <button
+              type="button"
+              class="text-mini uppercase tracking-[.16em] text-muted underline underline-offset-2"
+              (click)="goToStep(2)"
+            >
+              Back to delivery
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <app-order-summary [showCheckout]="step() === 1" (checkout)="goToDelivery()" />
+  </div>
+}

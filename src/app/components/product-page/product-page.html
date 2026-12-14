@@ -1,0 +1,209 @@
+@if (product(); as product) {
+  <div class="wrap">
+    <app-crumbs [items]="crumbs()" />
+  </div>
+
+  <div class="wrap grid gap-10 pb-16 pt-2 lg:grid-cols-[1.06fr_.94fr] lg:gap-16 lg:pb-24">
+    <div class="grid grid-cols-[64px_1fr] items-start gap-3 sm:grid-cols-[82px_1fr] sm:gap-4">
+      <div class="flex flex-col gap-3">
+        @for (option of shapes; track option) {
+          <button
+            type="button"
+            class="flex aspect-square items-center justify-center overflow-hidden border bg-card"
+            [class]="shape() === option ? 'border-ink' : 'border-transparent'"
+            [attr.aria-label]="'View the ' + option + ' flacon'"
+            [attr.aria-pressed]="shape() === option"
+            (click)="shape.set(option)"
+          >
+            <span class="block w-[56%]">
+              <app-bottle
+                [glass]="product.glass"
+                [cap]="look(product).cap"
+                [label]="look(product).label"
+                [liquid]="look(product).liquid"
+                [no]="product.no"
+                [shape]="option"
+              />
+            </span>
+          </button>
+        }
+        <div
+          class="flex aspect-square items-center justify-center bg-paper-3 p-2.5 text-center text-[7px] uppercase leading-[1.9] tracking-[.14em] text-muted"
+        >
+          <div>
+            @for (word of thumbWords(); track word) {
+              {{ word }}<br />
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="relative flex aspect-[1/1.32] items-center justify-center overflow-hidden bg-[#E7DCC9]">
+        <div
+          class="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(58%_46%_at_50%_38%,rgba(255,255,255,.8),rgba(255,255,255,0)_70%)]"
+        ></div>
+        <div class="badge badge-wine z-[2]">{{ badge() }}</div>
+        <div class="relative z-[1] w-[56%]">
+          <app-bottle
+            [glass]="product.glass"
+            [cap]="look(product).cap"
+            [label]="look(product).label"
+            [liquid]="look(product).liquid"
+            [no]="product.no"
+            [shape]="shape()"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-[520px] pt-1.5">
+      <div class="eyebrow">{{ product.concentration }} — No. {{ product.no }}</div>
+      <h1 class="mt-5 font-display text-h1 font-light leading-[.96]">{{ product.name }}</h1>
+
+      <div class="mt-5 flex items-center gap-3 text-note text-muted">
+        <span class="flex gap-[3px] text-brass">
+          @for (filled of stars(); track $index) {
+            <app-icon [name]="filled ? 'star' : 'star-o'" />
+          }
+        </span>
+        <span>{{ product.rating }}</span>
+        <span class="opacity-40">·</span>
+        <span>{{ product.reviews }} reviews</span>
+      </div>
+
+      <div class="mt-[22px] flex flex-wrap items-baseline gap-4 border-b border-line pb-[26px]">
+        <b class="font-display text-[34px] font-normal tnum">{{ priceLabel() }}</b>
+        <span class="text-note text-muted-2">{{ perMlLabel() }}</span>
+      </div>
+
+      <p class="mt-6 text-[14px] leading-[1.78] text-ink-3">{{ product.blurb }}</p>
+
+      <dl class="mt-7 border-t border-line">
+        @for (note of product.pyramid; track note.label) {
+          <div class="grid grid-cols-[70px_1fr] items-baseline gap-4 border-b border-line-soft py-[14px] sm:grid-cols-[86px_1fr]">
+            <dt class="text-mini font-medium uppercase tracking-[.2em] text-muted-2">{{ note.label }}</dt>
+            <dd class="text-[13.5px] tracking-[.01em] text-ink-3">{{ note.value }}</dd>
+          </div>
+        }
+      </dl>
+
+      <div class="mt-[30px] flex items-baseline justify-between">
+        <span class="label text-muted">Size</span>
+        <span class="text-[11px] text-muted">Refillable flacon</span>
+      </div>
+
+      <app-size-selector [sizes]="product.sizes" [value]="size()" (valueChange)="chooseSize($event)" />
+
+      <div class="mt-5 flex gap-3">
+        <app-quantity-stepper
+          [value]="qty()"
+          [max]="maxQty()"
+          [disabled]="!canAdd()"
+          (valueChange)="qty.set($event)"
+        />
+        <button
+          type="button"
+          class="btn flex-1 px-4 disabled:cursor-not-allowed disabled:bg-ink/40"
+          [disabled]="!canAdd()"
+          (click)="addToBag()"
+        >
+          {{ addLabel() }}
+          @if (canAdd()) {
+            <span class="hidden sm:inline">— {{ priceLabel() }}</span>
+          }
+        </button>
+      </div>
+
+      @if (addedLine(); as added) {
+        <p class="mt-4 flex flex-wrap items-center gap-2 border border-line bg-paper-2 px-4 py-3 text-[12.5px] text-ink-3">
+          Added to your bag — {{ added.qty }} × {{ product.name }}, {{ added.ml }} ml.
+          <a routerLink="/bag" class="border-b border-ink/30 pb-px font-medium uppercase tracking-[.14em]">
+            View bag
+          </a>
+        </p>
+      }
+
+      @if (soldOut()) {
+        <p class="mt-4 text-[12px] text-muted">
+          Out of stock. The atelier is resting the next batch — nothing ships until it settles.
+          <a routerLink="/collection" class="border-b border-ink/30 pb-px text-ink-3">See what is ready</a>
+        </p>
+      } @else if (inBag() <= 0) {
+        <p class="mt-4 text-[12px] text-muted">
+          Every flacon of this size is already in your bag.
+        </p>
+      } @else if (lowStock()) {
+        <p class="mt-4 text-[12px] text-wine">
+          Only {{ stock() }} left in {{ size() }} ml.
+        </p>
+      }
+
+      <div class="mt-[26px] grid grid-cols-1 gap-3 border-t border-line pt-6 sm:grid-cols-3">
+        @for (item of assure; track item.line) {
+          <div class="flex gap-[9px] text-[10px] uppercase leading-[1.6] tracking-[.1em] text-muted">
+            <app-icon [name]="item.icon" class="mt-px shrink-0" />
+            <span>{{ item.line }}<br class="hidden sm:block" /> {{ item.sub }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap grid border-y border-line md:grid-cols-3">
+    <div class="py-8 md:pr-[34px] lg:pb-[38px] lg:pt-[34px]">
+      <div class="eyebrow">Composition</div>
+      <p class="mt-3.5 text-copy leading-[1.72] text-muted">{{ composition() }}</p>
+    </div>
+    <div class="border-t border-line py-8 md:border-l md:border-t-0 md:pl-[34px] md:pr-[34px] lg:pb-[38px] lg:pt-[34px]">
+      <div class="eyebrow">The ritual</div>
+      <p class="mt-3.5 text-copy leading-[1.72] text-muted">
+        Two presses on warm skin — the base of the throat, then the wrist. Press, do not rub; friction
+        breaks the resin and shortens the wear by hours.
+      </p>
+    </div>
+    <div class="border-t border-line py-8 md:border-l md:border-t-0 md:pl-[34px] lg:pb-[38px] lg:pt-[34px]">
+      <div class="eyebrow">Delivery &amp; returns</div>
+      <p class="mt-3.5 text-copy leading-[1.72] text-muted">
+        Dispatched from Cairo within a day, tracked, complimentary over EGP 2,000. Returns accepted
+        within 30 days while the bottle is unopened.
+      </p>
+    </div>
+  </div>
+
+  @if (pairs().length) {
+  <section class="bg-paper-2 py-14 lg:py-[70px]">
+    <div class="wrap">
+      <div class="flex flex-col gap-6 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <div class="eyebrow">Pairs well with</div>
+          <h2 class="mt-4 font-display text-[clamp(26px,2.8vw,38px)] leading-[1.06]">
+            Composed to be worn together.
+          </h2>
+        </div>
+        <a routerLink="/collection" class="linkline group self-start lg:mb-1.5">
+          All pairings
+          <app-icon name="arrow" class="transition-transform duration-200 group-hover:translate-x-1" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-[26px] lg:grid-cols-3">
+        @for (pair of pairs(); track pair.id) {
+          <app-product-card [product]="pair" [showQuickAdd]="false" />
+        }
+      </div>
+    </div>
+  </section>
+  }
+} @else {
+  <div class="wrap py-24">
+    <div class="mx-auto max-w-[520px] border border-line bg-paper-2 px-8 py-16 text-center">
+      <div class="eyebrow">Not in the collection</div>
+      <h1 class="mt-4 font-display text-[36px] leading-tight">We don't have that flacon.</h1>
+      <p class="mt-4 text-copy text-muted">
+        The composition you asked for isn't in the maison's twelve. Everything we make is on the
+        collection page.
+      </p>
+      <a routerLink="/collection" class="btn mt-7">See the collection</a>
+    </div>
+  </div>
+}
